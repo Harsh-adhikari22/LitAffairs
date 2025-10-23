@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Port Test - LitAffairs</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        .result { margin: 10px 0; padding: 10px; background: #f5f5f5; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>Port Connection Test</h1>
+    
+    <div class="test">
+        <h3>Test Port 5001</h3>
+        <button onclick="testPort(5001)">Test Port 5001</button>
+        <div id="result5001" class="result"></div>
+    </div>
+    
+    <div class="test">
+        <h3>Test Port 5002</h3>
+        <button onclick="testPort(5002)">Test Port 5002</button>
+        <div id="result5002" class="result"></div>
+    </div>
+    
+    <div class="test">
+        <h3>Current Frontend Configuration</h3>
+        <div id="currentConfig" class="result"></div>
+    </div>
+
+    <script>
+        function testPort(port) {
+            const resultId = `result${port}`;
+            const resultElement = document.getElementById(resultId);
+            
+            resultElement.textContent = 'Testing...';
+            resultElement.className = 'result';
+            
+            fetch(`http://localhost:${port}/api/products`)
+                .then(response => {
+                    if (response.ok) {
+                        resultElement.textContent = `✅ Port ${port} is working!`;
+                        resultElement.className = 'result success';
+                    } else {
+                        resultElement.textContent = `❌ Port ${port} returned status: ${response.status}`;
+                        resultElement.className = 'result error';
+                    }
+                })
+                .catch(error => {
+                    resultElement.textContent = `❌ Port ${port} error: ${error.message}`;
+                    resultElement.className = 'result error';
+                });
+        }
+        
+        // Show current frontend configuration
+        document.getElementById('currentConfig').textContent = 
+            'Frontend is configured to connect to: http://localhost:5002/api';
+        
+        // Auto-test both ports on page load
+        window.onload = function() {
+            testPort(5001);
+            testPort(5002);
+        };
+    </script>
+</body>
+</html>

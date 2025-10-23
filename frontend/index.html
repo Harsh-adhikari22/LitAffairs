@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LitAffairs - E-commerce Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>LitAffairs</h2>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="searchInput" placeholder="Search products...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-actions">
+                <button id="wishlistBtn" class="nav-btn">
+                    <i class="fas fa-heart"></i>
+                    <span id="wishlistCount">0</span>
+                </button>
+                <button id="cartBtn" class="nav-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount">0</span>
+                </button>
+                <div class="user-menu">
+                    <button id="userBtn" class="nav-btn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div id="userDropdown" class="dropdown">
+                        <div id="loginForm" class="dropdown-content">
+                            <h3>Login</h3>
+                            <input type="email" id="loginEmail" placeholder="Email">
+                            <input type="password" id="loginPassword" placeholder="Password">
+                            <button id="loginSubmit">Login</button>
+                            <p>Don't have an account? <a href="#" id="showRegister">Register</a></p>
+                        </div>
+                        <div id="registerForm" class="dropdown-content" style="display: none;">
+                            <h3>Register</h3>
+                            <input type="text" id="registerFirstName" placeholder="First Name">
+                            <input type="text" id="registerLastName" placeholder="Last Name">
+                            <input type="email" id="registerEmail" placeholder="Email">
+                            <input type="password" id="registerPassword" placeholder="Password">
+                            <button id="registerSubmit">Register</button>
+                            <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+                        </div>
+                        <div id="userInfo" class="dropdown-content" style="display: none;">
+                            <h3>Welcome, <span id="userName"></span></h3>
+                            <button id="viewOrders">My Orders</button>
+                            <button id="logoutBtn">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+        <button class="category-btn active" data-category="">All Products</button>
+        <button class="category-btn" data-category="Electronics">Electronics</button>
+        <button class="category-btn" data-category="Fashion">Fashion</button>
+        <button class="category-btn" data-category="Books">Books</button>
+        <button class="category-btn" data-category="Home">Home</button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be loaded here -->
+        </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems"></div>
+                <div class="cart-total">
+                    <h3>Total: $<span id="cartTotal">0.00</span></h3>
+                    <button id="checkoutBtn" class="checkout-btn">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlistModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Wishlist</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="wishlistItems"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="shippingAddress">Shipping Address:</label>
+                        <textarea id="shippingAddress" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method:</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="credit_card">Credit Card</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="bank_transfer">Bank Transfer</option>
+                        </select>
+                    </div>
+                    <div class="checkout-total">
+                        <h3>Total: $<span id="checkoutTotal">0.00</span></h3>
+                        <button type="submit" class="checkout-btn">Complete Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Modal -->
+    <div id="ordersModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>My Orders</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="ordersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>
